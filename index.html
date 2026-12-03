@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Machine à écrire</title>
+
+  <style>
+    body {
+      font-family: monospace;
+      font-size: 1.5rem;
+      padding: 2rem;
+    }
+
+    #texte {
+      white-space: pre-wrap;
+    }
+
+    #curseur {
+      animation: clignoter 0.7s infinite;
+    }
+
+    @keyframes clignoter {
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Machine à écrire</h1>
+
+  <p>
+    <span id="texte"></span><span id="curseur">▍</span>
+  </p>
+
+  <button id="demarrer">Démarrer</button>
+
+  <script>
+    const phrases = [
+      "Bonjour ! Je suis une intelligence artificielle. Je génère ma réponse progressivement, comme une machine à écrire.",
+      "",
+      "Tu crois vraiment que je suis une intelligence artificielle ? Je ne suis qu'un programme informatique, mais je peux simuler une conversation humaine. C'est fascinant, n'est-ce pas ?",
+      "Je suis le père 🎅🏾"
+    ];
+
+    const texte = document.querySelector("#texte");
+    const bouton = document.querySelector("#demarrer");
+
+    bouton.addEventListener("click", function () {
+      let p = 0;
+      let i = 0;
+
+      texte.textContent = "";
+      bouton.disabled = true;
+
+      function ecrire() {
+        if (p < phrases.length) {
+          if (i < phrases[p].length) {
+            texte.textContent += phrases[p][i];
+            i++;
+            setTimeout(ecrire, 50);
+          } else {
+            texte.textContent += "\n\n";
+            p++;
+            i = 0;
+            setTimeout(ecrire, 500);
+          }
+        } else {
+          bouton.disabled = false;
+        }
+      }
+
+      ecrire();
+    });
+  </script>
+</body>
+
+</html>
